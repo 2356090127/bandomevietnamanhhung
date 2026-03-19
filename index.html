@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bản đồ Mẹ Việt Nam anh hùng</title>
+
+  <!-- favicon (nếu có) -->
+  <link rel="icon" href="logo.png">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #89D4FF; /* nền đỏ luôn */
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      width: 100%;
+      height: 300px;
+      background: #a80000 url("hd.png") no-repeat center;
+      background-size: cover; /* giữ full chiều ngang */
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    /* nút giới thiệu */
+    #openPopup {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.85);
+      cursor: pointer;
+    }
+
+    /* ===== POPUP ===== */
+    .popup {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+    }
+
+    .popup-content {
+      width: 80%;
+      max-width: 900px;
+      max-height: 80vh;
+      margin: 5% auto;
+      padding: 30px;
+      background: url("pu.png") no-repeat center;
+      background-size: fit;
+      overflow-y: auto;
+      border-radius: 12px;
+    }
+
+    .popup-content p {
+      text-align: justify;
+      text-indent: 2em;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    /* ẩn scrollbar */
+    .popup-content::-webkit-scrollbar {
+      width: 0;
+    }
+
+    /* ===== MAIN ===== */
+    main {
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .map-container {
+      width: 100%;
+      max-width: 1200px;
+      height: 600px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      width: 100%;
+      height: 80px;
+      background: #a80000 url("ft.png") no-repeat center;
+      background-size: cover;
+    }
+
+    /* ===== RESPONSIVE (ĐIỆN THOẠI) ===== */
+    @media (max-width: 768px) {
+      header {
+        height: 180px;
+        background-size: contain;
+      }
+
+      footer {
+        height: 60px;
+        background-size: contain;
+      }
+
+      .map-container {
+        height: 400px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <button id="openPopup">Giới thiệu</button>
+  </header>
+
+  <!-- POPUP -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <img src="noidung.png" style="width:100%; margin:15px 0;">
+      <p>Trong khuôn khổ Tuần lễ Sử Việt “Sắc Sử” Chủ đề “Tiếng ru hòa bình” - Tri ân Mẹ Việt Nam anh hùng, bản đồ “Mẹ Việt Nam Anh hùng” được xây dựng như một sản phẩm ứng dụng công nghệ số nhằm trực quan hóa và hệ thống hóa thông tin về các Mẹ Việt Nam Anh hùng trên khắp các tỉnh, thành của Việt Nam. Trước xu hướng chuyển đổi số ngày càng mạnh mẽ trong lĩnh vực giáo dục và truyền thông lịch sử, bản đồ không chỉ giúp người xem tiếp cận dữ liệu một cách trực quan, sinh động mà còn mở ra một cách tiếp cận mới để thế hệ trẻ tìm hiểu về lịch sử dân tộc. Mỗi điểm dữ liệu trên bản đồ không chỉ là một con số thống kê, mà còn là dấu ấn của những hy sinh thầm lặng nhưng vĩ đại của các Mẹ, qua đó nhắc nhở về giá trị của hòa bình hôm nay và lan tỏa tinh thần tri ân đến cộng đồng.</p>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main>
+    <div class="map-container">
+      <iframe src="https://www.google.com/maps/d/embed?mid=1UAgEcICoq4E7x3IL984b4rLK50gwbQE&ehbc=2E312F" width="640" height="480"></iframe>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer></footer>
+
+  <script>
+    const popup = document.getElementById("popup");
+    const btn = document.getElementById("openPopup");
+
+    btn.onclick = () => {
+      popup.style.display = "block";
+    };
+
+    popup.onclick = (e) => {
+      if (e.target === popup) {
+        popup.style.display = "none";
+      }
+    };
+  </script>
+
+</body>
+</html>
